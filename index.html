@@ -3,72 +3,210 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Punjabi AI Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Punjabi AI Studio | Premium Editor</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b40}
-.logo{font-size:21px;font-weight:bold;color:#a78bfa}
-nav a{color:#ddd;text-decoration:none;margin-left:18px}
-.hero{text-align:center;padding:85px 20px 55px}
-h1{font-size:clamp(34px,6vw,58px);margin:15px 0}
-h1 span{color:#a78bfa}
-p{color:#aab2c8;line-height:1.7}
-.hero p{max-width:620px;margin:18px auto}
-.btn{background:#8055ed;color:white;border:0;padding:14px 25px;border-radius:10px;font-weight:bold;cursor:pointer}
-.panel{max-width:650px;margin:25px auto;padding:30px 20px;background:#151c31;border:1px solid #303957;border-radius:18px}
-.upload{border:2px dashed #7659cf;border-radius:14px;padding:35px 12px;text-align:center}
-input{max-width:100%;margin:20px 0;color:white}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;max-width:1000px;margin:40px auto;padding:15px}
-.feature{background:#151c31;padding:22px;border-radius:14px;border:1px solid #29334e}
-footer{text-align:center;padding:35px;color:#929bb2}
-#status{margin-top:15px;color:#b9a4ff}
+body{margin:0;background:#080d1b;color:#eef1ff;font-family:Arial,sans-serif}
+button{cursor:pointer;border:0;color:white;border-radius:8px;padding:11px 15px;background:#7047e8}
+button:hover{background:#8a65fa}
+.app{display:grid;grid-template-columns:205px 1fr;min-height:100vh}
+.sidebar{background:#0e1628;border-right:1px solid #202b43;padding:20px 12px}
+.brand{font-weight:800;color:#a98aff;font-size:19px;line-height:1.5;margin:5px 8px 28px}
+.nav{display:block;color:#9ba9c5;padding:12px 10px;margin:5px 0;border-radius:8px;text-decoration:none;font-size:14px}
+.nav:hover,.nav.active{background:#28204b;color:white}
+.nav.active{border-left:3px solid #986cff}
+.side-title{font-size:10px;color:#697b9c;margin:22px 10px 8px}
+.main{min-width:0}
+.topbar{height:68px;border-bottom:1px solid #202b43;display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:12px}
+.project{background:#121c31;color:white;border:1px solid #303d5c;padding:10px;border-radius:7px}
+.top-actions{display:flex;align-items:center;gap:8px}
+.save{color:#9fb5bd;font-size:12px}
+.content{padding:18px;max-width:1600px;margin:auto}
+.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+h2{font-size:19px;margin:0}
+.muted{color:#8998b5;font-size:12px}
+.editor{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:14px}
+.card{background:#111b30;border:1px solid #263451;border-radius:12px;padding:13px;min-width:0}
+.scene-row{display:flex;gap:9px;overflow:auto;margin:12px 0}
+.scene{min-width:100px;background:#1b2943;border:1px solid #354664;border-radius:7px;padding:9px;color:#a9b7d0;font-size:11px}
+.scene.selected{border-color:#a17aff;background:#29204b}
+.preview{height:300px;border-radius:9px;background:radial-gradient(circle at 50% 40%,#193b69,#101a35 48%,#080e1c 85%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center}
+.preview-content{padding:20px}
+.orb{width:90px;height:90px;border-radius:50%;margin:0 auto 15px;background:radial-gradient(circle,#a6eaff,#5148da 45%,#111b49);box-shadow:0 0 45px #625bff}
+.preview h2{font-size:22px}
+.preview p{font-size:12px;color:#c3d5fa}
+.playbar{display:flex;justify-content:space-between;align-items:center;padding:12px 3px;color:#a8b5d0;font-size:12px}
+.timeline{margin-top:14px}
+.track{display:grid;grid-template-columns:65px 1fr;gap:8px;margin:10px 0;align-items:center}
+.track-label{font-size:11px;color:#9cacc9}
+.clips{display:flex;gap:4px;overflow:hidden}
+.clip{background:#283b65;color:#dbe5ff;border:1px solid #405786;border-radius:5px;padding:12px 7px;font-size:10px;flex:1;min-width:0;text-align:center}
+.clip.audio{background:#174d4b;border-color:#247f72}
+.clip.subtitle{background:#463477;border-color:#7655be}
+.voice{background:#1a2741;border:1px solid #304361;border-radius:9px;padding:12px;margin:10px 0}
+.voice strong{font-size:13px}
+.voice p{font-size:11px;color:#9aabc9;margin:7px 0}
+.voice select{width:100%;background:#0b1427;color:white;border:1px solid #34415e;border-radius:6px;padding:9px}
+.status{font-size:10px;color:#5de0bd}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:15px}
+.tool{background:#151f36;border:1px solid #2c3b5a;border-radius:9px;padding:14px 8px;text-align:center;color:#c5d2eb;font-size:11px}
+.tool span{display:block;font-size:20px;margin-bottom:7px}
+.bottom{margin-top:15px}
+input[type=file]{display:none}
+.mobile-menu{display:none}
+@media(max-width:850px){
+.app{grid-template-columns:1fr}
+.sidebar{display:none}
+.mobile-menu{display:block}
+.editor{grid-template-columns:1fr}
+.right-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.right-panel h2{grid-column:1/-1}
+.topbar{padding:0 12px}
+.content{padding:12px}
+.preview{height:235px}
+.tools{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:430px){
+.brand-small{font-size:13px}
+.top-actions .save{display:none}
+.right-panel{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">🎙 PUNJABI AI STUDIO</div>
-<nav><a href="#upload">Upload</a><a href="#features">Features</a></nav>
+<div class="app">
+<aside class="sidebar">
+<div class="brand">🎙 PUNJABI<br>AI STUDIO</div>
+<a class="nav active" href="#">▦ Dashboard</a>
+<a class="nav" href="#projects">▣ My Projects</a>
+<a class="nav" href="#upload">↑ Upload Video</a>
+<a class="nav" href="#voices">♬ Voice Library</a>
+<a class="nav" href="#timeline">▤ Timeline Editor</a>
+<a class="nav" href="#subtitles">▧ Subtitles</a>
+<div class="side-title">AI WORKSPACE</div>
+<a class="nav" href="#tools">✦ Punjabi Translator</a>
+<a class="nav" href="#tools">◉ AI Voice Generator</a>
+<a class="nav" href="#tools">♫ Audio Mixer</a>
+<div class="side-title">ACCOUNT</div>
+<a class="nav" href="#settings">⚙ Settings</a>
+<div class="voice" style="margin-top:30px">
+<strong>Free Trial</strong>
+<p>One free video per user</p>
+<span class="status">● Trial available</span>
+</div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div style="display:flex;align-items:center;gap:10px">
+<button class="mobile-menu" onclick="document.querySelector('.sidebar').style.display='block'">☰</button>
+<strong class="brand-small">PUNJABI AI STUDIO</strong>
+</div>
+<div class="top-actions">
+<span class="save">● All changes saved locally</span>
+<button onclick="document.getElementById('upload').scrollIntoView({behavior:'smooth'})">＋ New Project</button>
+</div>
 </header>
-<section class="hero">
-<p>EVERY STORY. EVERY CHARACTER. IN PUNJABI.</p>
-<h1>Your Videos,<br><span>Punjabi Dubbed.</span></h1>
-<p>Transform your videos with Pakistani Lahori Punjabi dubbing. Give every character a unique voice.</p>
-<a href="#upload"><button class="btn">Start Dubbing</button></a>
-</section>
-<section class="panel" id="upload">
-<h2>Upload Your Video</h2>
-<p>Select a video to get started. Maximum duration: 10 minutes.</p>
-<div class="upload">
-<p>📁 Choose your video</p>
-<input type="file" id="video" accept="video/mp4,video/quicktime,video/webm,video/x-matroska">
-<br>
-<button class="btn" onclick="checkVideo()">Continue</button>
-<p id="status">Supported: MP4, MOV, WEBM, MKV</p>
+
+<div class="content">
+<div class="heading">
+<div><h2>AI Video Editor</h2><p class="muted">Every Story. Every Character. In Punjabi.</p></div>
+<span class="status">● Workspace</span>
+</div>
+
+<div class="editor">
+<div>
+<section class="card">
+<div class="heading">
+<strong>AI Generated Scenes</strong>
+<span class="muted">Preview Workspace</span>
+</div>
+<div class="scene-row">
+<div class="scene selected">Scene 01<br><br>Opening</div>
+<div class="scene">Scene 02<br><br>Dialogue</div>
+<div class="scene">Scene 03<br><br>Action</div>
+<div class="scene">Scene 04<br><br>Ending</div>
+</div>
+<div class="preview">
+<div class="preview-content">
+<div class="orb"></div>
+<h2>Your Punjabi Story Starts Here</h2>
+<p>Upload a video to begin your dubbing project.</p>
+</div>
+</div>
+<div class="playbar">
+<span>▶ &nbsp; Preview</span>
+<span>00:00 / 00:00</span>
+<span>HD Preview</span>
 </div>
 </section>
-<section class="features" id="features">
-<div class="feature"><h3>🎭 Multiple Voices</h3><p>Separate voice profiles for detected speakers.</p></div>
-<div class="feature"><h3>🌍 Lahori Punjabi</h3><p>Pakistani Punjabi translation in Shahmukhi.</p></div>
-<div class="feature"><h3>🎬 Video Dubbing</h3><p>Prepare your video for Punjabi dubbing.</p></div>
+
+<section class="card timeline" id="timeline">
+<div class="heading"><strong>Video Timeline</strong><span class="muted">Editing Workspace</span></div>
+<div class="track"><div class="track-label">Video</div><div class="clips"><div class="clip">Video Track</div><div class="clip">Video Track</div><div class="clip">Video Track</div></div></div>
+<div class="track" id="subtitles"><div class="track-label">Subtitle</div><div class="clips"><div class="clip subtitle">Punjabi Text</div><div class="clip subtitle">Punjabi Text</div><div class="clip subtitle">Punjabi Text</div></div></div>
+<div class="track"><div class="track-label">Audio</div><div class="clips"><div class="clip audio">Punjabi Voice Track</div><div class="clip audio">Punjabi Voice Track</div></div></div>
 </section>
-<footer>© 2026 Punjabi AI Studio. All rights reserved.</footer>
+</div>
+
+<aside class="card right-panel" id="voices">
+<h2>Character Voice Manager</h2>
+<div class="voice">
+<strong>🎭 Speaker 01</strong><p>Character voice profile</p>
+<select><option>Punjabi Male Voice 1</option><option>Punjabi Female Voice 1</option></select>
+</div>
+<div class="voice">
+<strong>🎭 Speaker 02</strong><p>Character voice profile</p>
+<select><option>Punjabi Female Voice 1</option><option>Punjabi Male Voice 1</option></select>
+</div>
+<div class="voice">
+<strong>🎭 Speaker 03</strong><p>Character voice profile</p>
+<select><option>Punjabi Male Voice 2</option><option>Punjabi Female Voice 2</option></select>
+</div>
+<div class="voice">
+<strong>Voice Settings</strong>
+<p>Dialect: Pakistani Lahori / Majhi</p>
+<p>Script: Shahmukhi Punjabi</p>
+</div>
+<button onclick="alert('Voice generation will be connected in the next development stage.')">Generate Punjabi Voices</button>
+</aside>
+</div>
+
+<section class="card bottom" id="tools">
+<div class="heading"><strong>AI Creative Tools</strong><span class="muted">Punjabi AI Workspace</span></div>
+<div class="tools">
+<div class="tool"><span>🌍</span>Punjabi Translator</div>
+<div class="tool"><span>🎙</span>Voice Generator</div>
+<div class="tool"><span>💬</span>Auto Subtitles</div>
+<div class="tool"><span>🎬</span>Video Enhancer</div>
+</div>
+</section>
+
+<section class="card bottom" id="upload">
+<h2>Upload Your Video</h2>
+<p class="muted">Choose an MP4, MOV or WEBM video. Maximum duration: 10 minutes.</p>
+<label for="videoFile"><button>＋ Choose Video</button></label>
+<input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska">
+<p id="fileStatus" class="muted">No video selected.</p>
+</section>
+</div>
+</main>
+</div>
 <script>
-function checkVideo(){
-const f=document.getElementById('video').files[0];
-const s=document.getElementById('status');
-if(!f){s.textContent="Please select a video first.";return;}
+document.getElementById('videoFile').addEventListener('change',function(){
+const f=this.files[0],s=document.getElementById('fileStatus');
+if(!f){s.textContent='No video selected.';return;}
 const v=document.createElement('video');
-v.preload="metadata";
+v.preload='metadata';
 v.onloadedmetadata=()=>{
 URL.revokeObjectURL(v.src);
-if(v.duration>600){s.textContent="Video must be 10 minutes or less.";return;}
-s.textContent="Video selected successfully: "+f.name+". AI dubbing will be added in the next development stage.";
+if(v.duration>600){s.textContent='Video exceeds the 10-minute limit.';return;}
+s.textContent='Selected: '+f.name+' — '+Math.floor(v.duration/60)+' min '+Math.floor(v.duration%60)+' sec. Upload processing will be connected next.';
 };
-v.onerror=()=>{s.textContent="Could not read this video. Try an MP4 file.";};
+v.onerror=()=>s.textContent='Unable to read this video. Please try MP4.';
 v.src=URL.createObjectURL(f);
-}
+});
 </script>
 </body>
 </html>
