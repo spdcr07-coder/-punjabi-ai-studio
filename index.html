@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Punjabi AI Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252b40}
+.logo{font-size:21px;font-weight:bold;color:#a78bfa}
+nav a{color:#ddd;text-decoration:none;margin-left:18px}
+.hero{text-align:center;padding:85px 20px 55px}
+h1{font-size:clamp(34px,6vw,58px);margin:15px 0}
+h1 span{color:#a78bfa}
+p{color:#aab2c8;line-height:1.7}
+.hero p{max-width:620px;margin:18px auto}
+.btn{background:#8055ed;color:white;border:0;padding:14px 25px;border-radius:10px;font-weight:bold;cursor:pointer}
+.panel{max-width:650px;margin:25px auto;padding:30px 20px;background:#151c31;border:1px solid #303957;border-radius:18px}
+.upload{border:2px dashed #7659cf;border-radius:14px;padding:35px 12px;text-align:center}
+input{max-width:100%;margin:20px 0;color:white}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;max-width:1000px;margin:40px auto;padding:15px}
+.feature{background:#151c31;padding:22px;border-radius:14px;border:1px solid #29334e}
+footer{text-align:center;padding:35px;color:#929bb2}
+#status{margin-top:15px;color:#b9a4ff}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎙 PUNJABI AI STUDIO</div>
+<nav><a href="#upload">Upload</a><a href="#features">Features</a></nav>
+</header>
+<section class="hero">
+<p>EVERY STORY. EVERY CHARACTER. IN PUNJABI.</p>
+<h1>Your Videos,<br><span>Punjabi Dubbed.</span></h1>
+<p>Transform your videos with Pakistani Lahori Punjabi dubbing. Give every character a unique voice.</p>
+<a href="#upload"><button class="btn">Start Dubbing</button></a>
+</section>
+<section class="panel" id="upload">
+<h2>Upload Your Video</h2>
+<p>Select a video to get started. Maximum duration: 10 minutes.</p>
+<div class="upload">
+<p>📁 Choose your video</p>
+<input type="file" id="video" accept="video/mp4,video/quicktime,video/webm,video/x-matroska">
+<br>
+<button class="btn" onclick="checkVideo()">Continue</button>
+<p id="status">Supported: MP4, MOV, WEBM, MKV</p>
+</div>
+</section>
+<section class="features" id="features">
+<div class="feature"><h3>🎭 Multiple Voices</h3><p>Separate voice profiles for detected speakers.</p></div>
+<div class="feature"><h3>🌍 Lahori Punjabi</h3><p>Pakistani Punjabi translation in Shahmukhi.</p></div>
+<div class="feature"><h3>🎬 Video Dubbing</h3><p>Prepare your video for Punjabi dubbing.</p></div>
+</section>
+<footer>© 2026 Punjabi AI Studio. All rights reserved.</footer>
+<script>
+function checkVideo(){
+const f=document.getElementById('video').files[0];
+const s=document.getElementById('status');
+if(!f){s.textContent="Please select a video first.";return;}
+const v=document.createElement('video');
+v.preload="metadata";
+v.onloadedmetadata=()=>{
+URL.revokeObjectURL(v.src);
+if(v.duration>600){s.textContent="Video must be 10 minutes or less.";return;}
+s.textContent="Video selected successfully: "+f.name+". AI dubbing will be added in the next development stage.";
+};
+v.onerror=()=>{s.textContent="Could not read this video. Try an MP4 file.";};
+v.src=URL.createObjectURL(f);
+}
+</script>
+</body>
+</html>
