@@ -186,7 +186,7 @@ input[type=file]{display:none}
 <section class="card bottom" id="upload">
 <h2>Upload Your Video</h2>
 <p class="muted">Choose an MP4, MOV or WEBM video. Maximum duration: 10 minutes.</p>
-<label for="videoFile"><button>＋ Choose Video</button></label>
+  <button type="button" onclick="document.getElementById('videoFile').click()">＋ Choose Video</button>
 <input id="videoFile" type="file" accept="video/mp4,video/quicktime,video/webm,video/x-matroska">
 <p id="fileStatus" class="muted">No video selected.</p>
 </section>
