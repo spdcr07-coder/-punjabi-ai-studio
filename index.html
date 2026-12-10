@@ -208,20 +208,5 @@ v.onerror=()=>s.textContent='Unable to read this video. Please try MP4.';
 v.src=URL.createObjectURL(f);
 });
 </script>
-</body> 
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const uploadInput = document.createElement("input");
-  uploadInput.type = "file";
-  uploadInput.accept = "video/*";
-  uploadInput.style.display = "none";
-  document.body.appendChild(uploadInput);
-
-  document.querySelectorAll("button").forEach(button => {
-    if (button.textContent.toLowerCase().includes("upload")) {
-      button.addEventListener("click", () => uploadInput.click());
-    }
-  });
-});
-  </script>
+</body>
 </html>
