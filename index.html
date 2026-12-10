@@ -128,11 +128,12 @@ input[type=file]{display:none}
 <div class="scene">Scene 03<br><br>Action</div>
 <div class="scene">Scene 04<br><br>Ending</div>
 </div>
-<div class="preview">
-<div class="preview-content">
-<div class="orb"></div>
-<h2>Your Punjabi Story Starts Here</h2>
-<p>Upload a video to begin your dubbing project.</p>
+<div class="preview" id="videoPreview">
+  <div class="preview-content" id="previewMessage">
+    <div class="orb"></div>
+    <h2>Your Punjabi Story Starts Here</h2>
+    <p>Upload a video to begin your dubbing project.</p>
+  </div>
 </div>
 </div>
 <div class="playbar">
@@ -194,18 +195,51 @@ input[type=file]{display:none}
 </main>
 </div>
 <script>
-document.getElementById('videoFile').addEventListener('change',function(){
-const f=this.files[0],s=document.getElementById('fileStatus');
-if(!f){s.textContent='No video selected.';return;}
-const v=document.createElement('video');
-v.preload='metadata';
-v.onloadedmetadata=()=>{
-URL.revokeObjectURL(v.src);
-if(v.duration>600){s.textContent='Video exceeds the 10-minute limit.';return;}
-s.textContent='Selected: '+f.name+' — '+Math.floor(v.duration/60)+' min '+Math.floor(v.duration%60)+' sec. Upload processing will be connected next.';
-};
-v.onerror=()=>s.textContent='Unable to read this video. Please try MP4.';
-v.src=URL.createObjectURL(f);
+document.getElementById('videoFile').addEventListener('change', function() {
+  const f = this.files[0];
+  const s = document.getElementById('fileStatus');
+  const preview = document.getElementById('videoPreview');
+
+  if (!f) {
+    s.textContent = 'No video selected.';
+    return;
+  }
+
+  const videoURL = URL.createObjectURL(f);
+  const v = document.createElement('video');
+
+  v.preload = 'metadata';
+
+  v.onloadedmetadata = function() {
+    if (v.duration > 600) {
+      s.textContent = 'Video exceeds the 10-minute limit.';
+      URL.revokeObjectURL(videoURL);
+      return;
+    }
+
+    s.textContent = 'Selected: ' + f.name + ' — ' +
+      Math.floor(v.duration / 60) + ' min ' +
+      Math.floor(v.duration % 60) + ' sec.';
+
+    preview.innerHTML = '';
+
+    const player = document.createElement('video');
+    player.src = videoURL;
+    player.controls = true;
+    player.playsInline = true;
+    player.style.width = '100%';
+    player.style.height = '100%';
+    player.style.objectFit = 'contain';
+
+    preview.appendChild(player);
+  };
+
+  v.onerror = function() {
+    s.textContent = 'Unable to read this video. Please try MP4.';
+    URL.revokeObjectURL(videoURL);
+  };
+
+  v.src = videoURL;
 });
 </script>
 </body>
