@@ -269,6 +269,202 @@ document.getElementById('startDubbing').addEventListener('click', function(){
   document.getElementById('processStatus').textContent = '● Backend connection required';
   document.getElementById('progressBar').style.width = '0%';
 });
+
+<script>
+let selectedVideoUrl = null;
+let selectedVideoFile = null;
+
+const videoInput = document.getElementById('videoFile');
+const statusText = document.getElementById('fileStatus');
+const preview = document.getElementById('videoPreview');
+
+const BACKEND_URL = "https://polished-dawn-65a1.spdcr07.workers.dev";
+
+function toggleSidebar(){
+  const side = document.getElementById('sidebar');
+  side.style.display =
+    side.style.display === 'block' ? 'none' : 'block';
+}
+
+function clearVideo(){
+  if(selectedVideoUrl) URL.revokeObjectURL(selectedVideoUrl);
+
+  selectedVideoUrl = null;
+  selectedVideoFile = null;
+  videoInput.value = '';
+
+  statusText.textContent = 'No video selected.';
+  document.getElementById('durationLabel').textContent = '00:00 / 00:00';
+
+  preview.innerHTML = `
+    <div class="preview-content">
+      <div class="orb"></div>
+      <h2>Your Punjabi Story Starts Here</h2>
+      <p>Upload a video to begin your dubbing project.</p>
+    </div>`;
+
+  document.getElementById('processStatus').textContent =
+    '● Waiting for video';
+
+  document.getElementById('startDubbing').disabled = false;
+  document.getElementById('progressBar').style.width = '0%';
+
+  document.getElementById('backendNotice').textContent =
+    'No video selected.';
+}
+
+async function uploadVideoToBackend(file){
+
+  const notice = document.getElementById('backendNotice');
+  const processStatus = document.getElementById('processStatus');
+  const progressBar = document.getElementById('progressBar');
+
+  notice.textContent = 'Uploading video to Punjabi AI Studio backend...';
+  processStatus.textContent = '● Uploading video';
+  progressBar.style.width = '30%';
+
+  try {
+    const formData = new FormData();
+    formData.append('video', file);
+
+    const response = await fetch(BACKEND_URL + '/api/upload', {
+      method: 'POST',
+      body: formData
+    });
+
+    const result = await response.json();
+
+    if(!response.ok || !result.success){
+      throw new Error(result.error || result.message || 'Upload failed');
+    }
+
+    progressBar.style.width = '100%';
+    processStatus.textContent = '● Upload received';
+
+    notice.textContent =
+      'Backend received your video successfully. Permanent storage and AI dubbing are not configured yet.';
+
+  } catch(error) {
+
+    progressBar.style.width = '0%';
+    processStatus.textContent = '● Upload failed';
+
+    notice.textContent =
+      'Upload error: ' + error.message +
+      '. Please check your internet connection and try again.';
+  }
+}
+
+videoInput.addEventListener('change', function(){
+
+  const file = this.files && this.files[0];
+  if(!file) return;
+
+  const allowed = [
+    'video/mp4',
+    'video/quicktime',
+    'video/webm',
+    'video/x-matroska'
+  ];
+
+  if(file.type && !allowed.includes(file.type)){
+    statusText.textContent =
+      'Unsupported file type. Please choose MP4, MOV or WEBM.';
+    this.value = '';
+    return;
+  }
+
+  if(file.size > 100 * 1024 * 1024){
+    statusText.textContent =
+      'Video is larger than 100 MB. Please choose a smaller video.';
+    this.value = '';
+    return;
+  }
+
+  if(selectedVideoUrl) URL.revokeObjectURL(selectedVideoUrl);
+
+  const url = URL.createObjectURL(file);
+  const probe = document.createElement('video');
+
+  probe.preload = 'metadata';
+
+  probe.onloadedmetadata = async function(){
+
+    if(!Number.isFinite(probe.duration) || probe.duration <= 0){
+      URL.revokeObjectURL(url);
+      statusText.textContent = 'Could not read video duration.';
+      videoInput.value = '';
+      return;
+    }
+
+    if(probe.duration > 600){
+      URL.revokeObjectURL(url);
+      statusText.textContent =
+        'Video exceeds the 10-minute limit.';
+      videoInput.value = '';
+      return;
+    }
+
+    selectedVideoUrl = url;
+    selectedVideoFile = file;
+
+    const mins = Math.floor(probe.duration / 60);
+    const secs = Math.floor(probe.duration % 60);
+
+    statusText.textContent =
+      'Selected: ' + file.name + ' — ' +
+      mins + ' min ' + secs + ' sec.';
+
+    document.getElementById('durationLabel').textContent =
+      '00:00 / ' +
+      String(mins).padStart(2,'0') + ':' +
+      String(secs).padStart(2,'0');
+
+    preview.innerHTML = '';
+
+    const player = document.createElement('video');
+    player.src = url;
+    player.controls = true;
+    player.playsInline = true;
+
+    preview.appendChild(player);
+
+    await uploadVideoToBackend(file);
+  };
+
+  probe.onerror = function(){
+    URL.revokeObjectURL(url);
+    statusText.textContent =
+      'Unable to read this video. Please try an MP4 file.';
+    videoInput.value = '';
+  };
+
+  probe.src = url;
+});
+
+document.getElementById('startDubbing').addEventListener('click', function(){
+
+  const notice = document.getElementById('backendNotice');
+
+  if(!selectedVideoFile){
+    notice.textContent =
+      'Please choose a video first. Maximum duration is 10 minutes.';
+
+    document.getElementById('upload').scrollIntoView({
+      behavior: 'smooth'
+    });
+    return;
+  }
+
+  notice.textContent =
+    'Your video has been selected. Real AI Punjabi dubbing is not available yet. AI processing still needs to be connected.';
+
+  document.getElementById('processStatus').textContent =
+    '● AI processing required';
+
+});
+</script>
+
 </script>
 </body>
 </html>
